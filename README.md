@@ -1,19 +1,16 @@
-# CardioIA: Diagnóstico visual de ECG com MLP (Fase 2, Ir Além 2)
+# Classificador de ECG com rede neural MLP
 
-Rede neural do tipo **Perceptron Multicamadas (MLP)** em Keras que classifica batimentos de eletrocardiograma em **normal** ou **anormal** a partir de imagens.
+**Transforma cada batimento cardíaco em imagem e classifica como normal ou anormal com uma MLP em Keras: 97,5% de acurácia e 98,8% de recall nos casos anormais.**
 
-## 👨‍🎓 Integrante
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=flat-square&logo=tensorflow&logoColor=white) ![Keras](https://img.shields.io/badge/Keras-D00000?style=flat-square&logo=keras&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
 
-- Pedro Gustavo França Moreira (RM: 568262)
+[![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pedromoreira427/ecg-classifier-mlp/blob/main/ecg_mlp.ipynb)
 
-## 👩‍🏫 Professores
+## ✨ Destaques
 
-- Tutor(a): Sabrina Otoni
-- Coordenador(a): André Godoi
-
-## 🎥 Vídeo de demonstração
-
-**Link (YouTube, não listado):** COLAR_LINK_AQUI
+- **Pipeline sinal → imagem → rede neural** sobre o PTB Diagnostic ECG Database (14,5 mil batimentos).
+- **Desbalanceamento tratado** com divisão estratificada e `class_weight`; EarlyStopping contra overfitting.
+- **Só 19 de 1.576 batimentos anormais deixaram de ser detectados** no teste, com análise dos erros.
 
 ## 📊 Dataset
 
@@ -53,7 +50,7 @@ A validação parou de melhorar na época 7 enquanto o treino seguia caindo (in�
 
 ## 🔧 Como executar
 
-**Google Colab (recomendado):** [abrir no Colab](https://colab.research.google.com/github/pedromoreira427/cardioia-ecg-mlp/blob/main/ecg_mlp.ipynb) e use *Ambiente de execução > Executar tudo*. O notebook baixa o dataset sozinho com `kagglehub`.
+**Google Colab (recomendado):** [abrir no Colab](https://colab.research.google.com/github/pedromoreira427/ecg-classifier-mlp/blob/main/ecg_mlp.ipynb) e use *Ambiente de execução > Executar tudo*. O notebook baixa o dataset sozinho com `kagglehub`.
 
 Se o download automático falhar, baixe o zip no Kaggle e coloque `ptbdb_normal.csv` e `ptbdb_abnormal.csv` numa pasta `data/` ao lado do notebook.
 
@@ -69,3 +66,19 @@ jupyter notebook ecg_mlp.ipynb
 - MLP não aproveita a vizinhança dos pixels; uma CNN tende a ser melhor para imagem.
 - Batimentos de um mesmo paciente podem estar no treino e no teste, o que deixa a acurácia otimista.
 - Projeto acadêmico, não usar para diagnóstico.
+
+---
+
+## 🎓 Contexto acadêmico
+
+Projeto do curso de Inteligência Artificial da FIAP (CardioIA, Fase 2, atividade extra "Ir Além 2").
+
+Tutora: Sabrina Otoni · Coordenador: André Godoi
+
+## 👤 Autor
+
+**Pedro Gustavo França Moreira** · [LinkedIn](https://www.linkedin.com/in/pedrogu-moreira) · [GitHub](https://github.com/pedromoreira427)
+
+## 📄 Licença
+
+Código sob licença [MIT](LICENSE).
